@@ -34,9 +34,6 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
-  icons: {
-    icon: "/avatar.png",
-  },
   openGraph: {
     title: SITE.title,
     description: SITE.description,

@@ -516,6 +516,29 @@ html.theme-revealing::view-transition-new(root) {
   animation: modal-cinema-out 0.2s ease-in both;
 }
 
+.modal-panel--document {
+  display: flex;
+  height: min(92vh, 60rem);
+  width: 100%;
+  max-width: 64rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #26272c;
+  color: #ffffff;
+  box-shadow:
+    0 24px 64px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.modal-panel--document[data-state="open"] {
+  animation: modal-sheet-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-panel--document[data-state="closed"] {
+  animation: modal-sheet-out 0.2s ease-in both;
+}
+
 .modal-accent-bar {
   position: absolute;
   top: 0;
@@ -528,13 +551,93 @@ html.theme-revealing::view-transition-new(root) {
   pointer-events: none;
 }
 
-.modal-panel--sheet[data-state="open"] .modal-accent-bar {
+.modal-panel--sheet[data-state="open"] .modal-accent-bar,
+.modal-panel--document[data-state="open"] .modal-accent-bar {
   animation: modal-accent-draw 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
-.modal-panel--sheet[data-state="closed"] .modal-accent-bar {
+.modal-panel--sheet[data-state="closed"] .modal-accent-bar,
+.modal-panel--document[data-state="closed"] .modal-accent-bar {
   animation: none;
   transform: scaleX(0);
+}
+
+.resume-header-item {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.resume-paper-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.resume-paper {
+  transform-origin: center top;
+  background: #f7f4ef;
+  box-shadow:
+    0 18px 40px rgb(0 0 0 / 0.28),
+    0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.modal-panel--document[data-state="open"] .resume-paper {
+  animation: resume-paper-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.resume-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(17 12 8 / 0.05) 0%,
+    rgb(17 12 8 / 0.1) 50%,
+    rgb(17 12 8 / 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: modal-shimmer 1.4s ease-in-out infinite;
+}
+
+.resume-iframe {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.resume-iframe.is-loaded {
+  opacity: 1;
+}
+
+.resume-download-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover .resume-download-icon,
+button:hover .resume-download-icon {
+  transform: translateY(2px);
+}
+
+@keyframes resume-paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(8deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-header-item {
+    animation: none;
+    opacity: 1;
+  }
+
+  .modal-panel--document[data-state="open"] .resume-paper {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .resume-download-icon {
+    transition: none;
+  }
 }
 
 .modal-image[data-dir="next"] {

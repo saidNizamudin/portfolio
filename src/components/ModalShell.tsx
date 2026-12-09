@@ -21,7 +21,7 @@ type ModalShellProps = {
   open: boolean;
   onClose: () => void;
   labelledBy: string;
-  variant: "sheet" | "cinema";
+  variant: "sheet" | "cinema" | "document";
   initialFocusRef?: RefObject<HTMLElement | null>;
   children: ReactNode;
   className?: string;
@@ -145,7 +145,7 @@ export default function ModalShell({
           if (state === "closed") setPresent(false);
         }}
       >
-        {variant === "sheet" ? (
+        {variant === "sheet" || variant === "document" ? (
           <span className="modal-accent-bar" aria-hidden />
         ) : null}
         {children}

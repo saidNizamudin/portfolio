@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import ResumeButton from "@/components/ResumeButton";
 import { SITE } from "@/lib/site";
 import { WORKS } from "@/lib/work";
 
@@ -73,14 +74,7 @@ export default function Hero() {
             className="mt-10 flex animate-rise flex-wrap gap-3"
             style={{ animationDelay: "280ms" }}
           >
-            <a
-              href={SITE.resumeHref}
-              download={SITE.resumeDownloadName}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-foreground px-6 text-base font-medium text-background shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:shadow-accent/30"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              Resume
-            </a>
+            <ResumeButton />
             <a
               href={SITE.linkedin}
               target="_blank"
